@@ -1,8 +1,58 @@
-# jaka_GRCNN
-JAKA+GRCNN+realsense435+DH-Robotics PGEA夹爪
-所有文件在master文件夹下
-本项目是基于b站，哈萨克斯坦x 视觉抓取进行改装，https://space.bilibili.com/395939636
-哈萨克斯坦用的是UR机械臂，本项目用JAKA机械臂，DH-Robotics PGEA夹爪
-整体代码结构与哈萨克斯坦相同，不再赘述
-要注意的是，项目要在jaka_ros2驱动包下运行，需要下载好jaka_ros2驱动后，在文件夹新建GRCNN_Link
-最后控制夹取概括代码都在real文件夹下，我也不知道为什么，哈萨克斯坦就是这么做的，所以需要你 cd GRCNN    然后  python3 real/**.py
+本项目是基于 B站 UP主「哈萨克斯坦 x」的视觉抓取方案进行的改装版本。
+
+原项目基于 UR 机械臂，本项目将其适配为 **JAKA 机械臂**，并搭配 **RealSense D435 相机**与 **DH-Robotics PGEA 夹爪**。
+
+## 🛠️ 硬件与环境要求
+
+在开始之前，请确保你的环境满足以下配置：
+
+- **操作系统**: Ubuntu 22.04 LTS
+- **ROS 版本**: ROS 2 Humble Hawksbill
+- **硬件清单**:
+  - 机械臂: JAKA 
+  - 相机: Intel RealSense D435 
+  - 夹爪: DH-Robotics PGEA 电动夹爪
+- **驱动依赖**: 必须预先安装并配置好 `jaka_ros2` 驱动包。
+
+## 📦 快速开始
+
+### 1. 准备工作
+请确保你已经按照 JAKA 官方文档或社区教程，成功安装了 `jaka_ros2` 驱动，并能通过 ROS2 控制机械臂运动。
+
+### 2. 目录结构说明
+> **注意**：为了配合 `jaka_ros2` 的运行机制，本项目的文件放置位置有特殊要求。
+
+- 请在你的 `jaka_ros2` 工作空间文件夹下，新建一个名为 `GRCNN_Link` 的文件夹。
+- 将本仓库的所有文件放入该文件夹中。
+⚠️ **重要提示**：
+由于 ROS 工作空间的机制，本项目**不能**独立运行。
+请将本项目的 `GRCNN` 文件夹放入你的 `jaka_ros2` 驱动包的工作空间目录下，并重命名为 `GRCNN_Link`（或者保持原名，视你的 launch 文件配置而定）。
+
+最终目录结构应类似：
+```text
+~/catkin_ws/src/jaka_ros2/
+├── ... (其他驱动文件)
+└── GRCNN_Link/   <-- 本项目代码放这里
+    ├── real/
+    └── ...
+整体代码结构与原作者（哈萨克斯坦 x）保持一致。
+
+
+⚙️ 配置说明
+
+    IP设置: 请在 Jaka_Robot.py 25行，修改你自己的机械臂的 IP 地址。
+
+
+### 3. 运行步骤
+
+进入项目根目录，执行以下命令启动抓取程序：
+
+```bash
+# 进入项目目录
+cd GRCNN
+
+# 运行 real 文件夹下的主控脚本
+# 注意：请根据实际情况修改 *.py 为具体的文件名（如 grasp.py）
+python3 real/****.py
+
+
